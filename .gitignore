@@ -1,0 +1,38 @@
+# Credentials, local settings and benchmark data
+pelican.local.json
+*.local.json
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.log
+*.tmp
+*.ratings
+records/
+samples/
+exports/
+*.review
+*.zip
+*.lnk
+# Local runtimes
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+build/
+dist/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+# Local app files omitted from distribution
+工作台预览.png
+启动模型对照测试.cmd
+使用说明.md
+tests/*.png
+tests/run_ui.py
+tests/ui.cjs

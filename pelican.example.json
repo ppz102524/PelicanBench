@@ -1,0 +1,13 @@
+{
+  "mode": "custom",
+  "protocol": "openai",
+  "base_url": "https://api.example.org/v1",
+  "token_field": "max_tokens",
+  "models": [
+    {"id": "your-model-id", "name": "待测模型", "vision": false},
+    {"id": "your-judge-id", "name": "看图评委", "vision": true}
+  ],
+  "preferred_model": "待测模型",
+  "preferred_judge": "看图评委",
+  "effort": "default"
+}

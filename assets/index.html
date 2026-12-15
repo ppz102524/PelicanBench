@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="session" content="__TOKEN__"><title>模型对照测试</title><link rel="icon" href="/icon.png" type="image/png"><link rel="stylesheet" href="/app.css"><script src="/app.js" defer></script></head>
+<body>
+<header><div class="bar">
+<div class="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#106552"/><g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M10 12v12M17 8v18M24 10v13"/></g><g fill="#d4ed77"><circle cx="10" cy="16" r="3.4"/><circle cx="17" cy="22" r="3.4"/><circle cx="24" cy="14" r="3.4"/></g></svg>模型对照测试</div>
+<nav><button id="home" class="on">工作台</button><button id="history">测试记录 <span id="num"></span></button><button id="guide">怎么测</button></nav>
+<div class="connection"><span id="net">正在读取本机配置</span><button id="quit" class="link">退出</button></div>
+</div></header>
+<main>
+<aside>
+<div class="row"><h2>新建测试</h2><button id="refresh" class="link">↻ 刷新模型</button></div>
+<div id="warning" role="alert" hidden></div>
+<fieldset id="controls" disabled>
+<label class="cap" for="one">待测模型 <span id="catalog"></span></label><select id="one" aria-label="待测模型"></select>
+<label class="cap" for="two">对照模型 <span>可选</span></label><select id="two"></select>
+<div class="double"><div><label class="cap" for="effort">请求推理档位</label>
+<select id="effort"><option value="default">跟随模型</option><option value="low">低</option><option value="medium">中</option><option value="high" selected>高</option><option value="xhigh">很高 · xhigh</option><option value="max">最高 · max</option></select></div>
+<div><label class="cap" for="rounds">每项轮数</label><select id="rounds"><option value="1">1 轮 · 快测</option><option value="3">3 轮 · 复测</option></select></div></div>
+<div id="match"></div><div class="judgebox" id="judgeBox"><label class="cap" for="judge">自动看图评委</label><select id="judge"></select><div class="tip" id="judgeTip"></div></div>
+<div class="row subhead"><strong>测试项目</strong><button type="button" class="link" id="pick">三项客观题</button></div>
+<div class="presets"><button type="button" data-plan="quick">快速测评</button><button type="button" data-plan="art">测动画</button><button type="button" data-plan="full">综合测评</button></div>
+<div id="tasks"></div>
+<div id="seedBox" hidden><div class="row"><label for="seed">题目种子</label><input id="seed" type="number" min="1" max="999999" step="1"><button type="button" id="newSeed" class="link">换一套</button></div><small>用相同的种子和轮次可重现题面。</small></div>
+<details id="gates"><summary id="gateLabel">通过线</summary>
+<label>绘图最低分<input type="number" id="visualGate" min="1" max="100" step="1" value="75"></label>
+<label>其他客观题最低分<input type="number" id="objectiveGate" min="1" max="100" step="1" value="80"></label>
+<label>历史下降警戒值<input type="number" id="dropGate" min="1" max="100" step="1" value="15"></label>
+<small>每一轮都需达标。绘图还须通过动作等关键核验，糖果题固定为 21 颗。改动仅用于新测评。</small>
+<button type="button" id="defaults" class="link">恢复默认值</button></details>
+</fieldset>
+<div id="estimate" class="hint"></div><button id="go" class="primary" disabled>开始测试</button>
+<div id="busy" hidden><progress id="meter" value="0" max="1"></progress><div id="wait" aria-live="polite"></div><button id="stop">停止后续请求</button></div>
+<div class="fine" id="billing">通过本机 Magpie 发送，按所选渠道计费。</div>
+</aside>
+<section class="work">
+<div class="row titlebar"><div><div class="eyebrow" id="eyebrow">本地记录</div><h1 id="title">读取中</h1></div><div class="actions"><button id="reuse" disabled>按原条件复测</button><button id="pair">对比历史</button><button id="export">导出记录</button></div></div>
+<div id="scoreboard"></div><div id="status"></div><div id="tabs" class="tabs"></div><div id="tools" class="row"></div>
+<div id="summary"></div><div id="display"></div>
+<div id="description"></div>
+</section></main>
+<dialog id="dlg"><div class="row modtop"><h2 id="modalTitle"></h2><button id="close" aria-label="关闭">×</button></div><div id="modal"></div></dialog>
+<div id="snack" role="status" hidden></div>
+</body></html>
