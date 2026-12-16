@@ -386,6 +386,14 @@ $('display').onclick=e=>{
   modal('调用详情','<div class="tablebox"><table>'+vals.map(([a,b])=>'<tr><th>'+a+'</th><td>'+esc(b)+'</td></tr>').join('')+'</table></div><p>每道测试独立执行，无工具、无历史对话。返回的名称、耗时和用量都不能单独证实底层模型身份。</p>')
  }
 }
+$('feedback').onclick=()=>modal('问题与建议',`
+<p>先<a href="https://github.com/ppz102524/PelicanBench/issues" target="_blank" rel="noopener noreferrer">查看已有反馈 ↗</a>。如果有人提过，可以直接在原帖补充。</p>
+<div class="feedback-links">
+ <a href="https://github.com/ppz102524/PelicanBench/issues/new?template=bug_report.md" target="_blank" rel="noopener noreferrer"><strong>报告问题 ↗</strong><span>安装失败、动画不动、判分异常或接口报错</span></a>
+ <a href="https://github.com/ppz102524/PelicanBench/issues/new?template=feature_request.md" target="_blank" rel="noopener noreferrer"><strong>提出建议 ↗</strong><span>新题目、评分规则、界面改进或其他体验反馈</span></a>
+</div>
+<p>链接会在新标签页打开 GitHub。登录并提交后，项目维护者就能看到你的反馈。工具不会自动附带本机数据。</p>
+<div class="feedback-note"><strong>反馈内容公开可见。</strong>请遮住截图中的敏感信息，勿粘贴 API 密钥、私人地址、配置文件、完整记录或安全漏洞细节。</div>`)
 $('guide').onclick=()=>modal('怎么测、怎么看成绩',`
 <h3>先跑一轮快速测评</h3><p>动态鹈鹕加糖果推理，每个模型需要 2 次作答和最多 1 次看图。离线演示使用预制动画和固定答案，不调用任何接口。接入真实模型请在项目目录运行 python start.py --configure，支持 Magpie、OpenAI 兼容 Chat Completions 和 Anthropic Messages。自定义渠道的模型列表从本机配置读取，修改后需重启。</p>
 <h3>怎样算通过</h3><p>每个项目、每轮都要达标。默认绘图至少 75 分且所有关键特征通过，糖果题要答最少 21 颗，其他客观题至少 80 分。任一失败会单列。缺少评委、网络故障或不完整的预览会标明证据不足。通过线可在左侧调整，历史记录保留当时设置。</p>

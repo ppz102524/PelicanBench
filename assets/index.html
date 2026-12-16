@@ -4,7 +4,7 @@
 <body>
 <header><div class="bar">
 <div class="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#106552"/><g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M10 12v12M17 8v18M24 10v13"/></g><g fill="#d4ed77"><circle cx="10" cy="16" r="3.4"/><circle cx="17" cy="22" r="3.4"/><circle cx="24" cy="14" r="3.4"/></g></svg>模型对照测试</div>
-<nav><button id="home" class="on">工作台</button><button id="history">测试记录 <span id="num"></span></button><button id="guide">怎么测</button></nav>
+<nav><button id="home" class="on">工作台</button><button id="history">测试记录 <span id="num"></span></button><button id="guide">怎么测</button><button id="feedback" aria-haspopup="dialog">反馈</button></nav>
 <div class="connection"><span id="net">正在读取本机配置</span><button id="quit" class="link">退出</button></div>
 </div></header>
 <main>
@@ -39,6 +39,6 @@
 <div id="summary"></div><div id="display"></div>
 <div id="description"></div>
 </section></main>
-<dialog id="dlg"><div class="row modtop"><h2 id="modalTitle"></h2><button id="close" aria-label="关闭">×</button></div><div id="modal"></div></dialog>
+<dialog id="dlg" aria-labelledby="modalTitle"><div class="row modtop"><h2 id="modalTitle"></h2><button id="close" aria-label="关闭">×</button></div><div id="modal"></div></dialog>
 <div id="snack" role="status" hidden></div>
 </body></html>

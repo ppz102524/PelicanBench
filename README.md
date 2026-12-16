@@ -4,7 +4,9 @@
 
 **第一次打开就能离线体验，无需账号或密钥。** 演示使用项目自制动画与预设答案。真实测试要单独配置模型，按渠道计费。
 
-[安装](#安装) · [接入模型](#接入模型) · [判定规则](#判定规则) · [常见问题](#常见问题) · [English](docs/english.md)
+[安装](#安装) · [接入模型](#接入模型) · [判定规则](#判定规则) · [常见问题](#常见问题) · [问题与建议](#问题与建议) · [English](docs/english.md)
+
+[报告问题](https://github.com/ppz102524/PelicanBench/issues/new?template=bug_report.md) · [提出建议](https://github.com/ppz102524/PelicanBench/issues/new?template=feature_request.md) · [查看已有反馈](https://github.com/ppz102524/PelicanBench/issues)
 
 ![离线演示的工作台，示例分数仅用于说明界面](docs/demo.png)
 
@@ -92,6 +94,15 @@ Windows 运行 `start.cmd --configure`，其他平台运行 `python start.py --c
 - **模型出现了却不能用？** 实时列表只表示当前密钥能看到它。上游暂停、余额、限流及接口能力都可能影响调用。
 - **记录在哪？** `records/` 保存原始题面、结果及预览，导出的 JSON 包含原文。不要公开上传。右上角「退出」会结束本机服务，单独关掉标签页不会中断正在执行的队列。
 - **数据发到哪里？** 作答请求发到你配置的渠道，视觉评委只接收作品画面和评分要求，图中文字也会被看到。工具不会把密钥或作答上传给下列参考网站。详见 [安全说明](SECURITY.md)。
+
+## 问题与建议
+
+点击工作台顶部的「反馈」，或在 [GitHub Issues](https://github.com/ppz102524/PelicanBench/issues) 搜索已有反馈。相同问题可以在原帖补充。登录 GitHub 后就能提交和跟进回复。
+
+- [报告问题](https://github.com/ppz102524/PelicanBench/issues/new?template=bug_report.md)时，请写下复现步骤、预期结果和实际表现。
+- [提出建议](https://github.com/ppz102524/PelicanBench/issues/new?template=feature_request.md)时，说说你想完成什么、哪里不方便，以及希望怎样改进。新题目和评分建议也欢迎。
+
+**反馈公开可见。** 工具不会自动上传测试数据。请先遮盖截图中的敏感信息，勿提交密钥、私人地址、配置文件、完整记录或原始回答。安全漏洞请勿公开披露，参见[安全说明](SECURITY.md)。
 
 ## 开发与验证
 

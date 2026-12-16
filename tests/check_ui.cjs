@@ -13,6 +13,18 @@ async function main(){
   const kinds=()=>loc('#tasks input:checked').evaluateAll(nodes=>nodes.map(n=>n.value))
   assert.deepEqual(await kinds(),['motion','candy'])
   assert.match(await loc('#net').innerText(),/离线演示/)
+  const checkFeedback=async()=>{
+   await click('#feedback')
+   await page.getByRole('dialog',{name:'问题与建议'}).waitFor()
+   assert.match(await loc('#modal').innerText(),/公开可见/)
+   const issues='https://github.com/ppz102524/PelicanBench/issues'
+   const links=await loc('#modal a').evaluateAll(as=>as.map(a=>[a.href,a.target,a.relList.contains('noreferrer')&&a.relList.contains('noopener')]))
+   assert.deepEqual(links, [issues,issues+'/new?template=bug_report.md',issues+'/new?template=feature_request.md'].map(href=>[href,'_blank',true]))
+   assert.ok(await loc('#dlg').evaluate(d=>d.scrollWidth<=d.clientWidth))
+   await page.keyboard.press('Escape')
+   await loc('#dlg').waitFor({state:'hidden'})
+  }
+  await checkFeedback()
   await click('[data-plan="art"]')
   assert.deepEqual(await kinds(),['motion'])
   await click('[data-plan="quick"]')
@@ -58,8 +70,13 @@ async function main(){
   assert.equal(await loc('#visualGate').inputValue(),'95')
   await page.setViewportSize({width:390,height:840})
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390)
+  await checkFeedback()
+  assert.equal(await loc('#visualGate').inputValue(),'95')
+  await page.setViewportSize({width:320,height:700})
+  assert.ok(await loc('nav').evaluate(n=>n.scrollWidth<=n.clientWidth))
+  await checkFeedback()
   assert.deepEqual(errors,[])
-  console.log('UI verified: quick preset, pass, failed item, missing evidence, combined state, custom gates, replay, 390px layout')
+  console.log('UI verified: feedback links, quick preset, pass, failed item, missing evidence, combined state, custom gates, replay, mobile layout')
  }finally{await br.close()}
 }
 main().catch(e=>{console.error(e.message);process.exitCode=1})

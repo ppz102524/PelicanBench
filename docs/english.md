@@ -1,5 +1,9 @@
 # PelicanBench
 
+[Report a bug](https://github.com/ppz102524/PelicanBench/issues/new?template=bug_report.md) · [Suggest an improvement](https://github.com/ppz102524/PelicanBench/issues/new?template=feature_request.md) · [Browse issues](https://github.com/ppz102524/PelicanBench/issues)
+
+Issues are public. Remove keys, private URLs and personal details from text and screenshots. Keep configuration files, raw outputs, test records and vulnerability details out of public issues.
+
 A local, Chinese-language model evaluation workbench. The default quick test asks for an animated cycling pelican and a worst-case candy count. Results show each failed item, missing evidence and comparable historical changes.
 
 Use Python 3.11 or newer. Run `python -m pip install -r requirements.txt` in a virtual environment, then `python start.py --demo`. The offline tour uses a synthetic animation and preset answers. No API key or Node installation is required for the tour.
